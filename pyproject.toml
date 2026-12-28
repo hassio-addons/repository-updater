@@ -74,7 +74,7 @@ dev = [
   "pytest-cov==7.1.0",
   "ruff==0.17.8",
   "shellcheck-py==0.12.0.1",
-  "syrupy==7.0.4",
+  "syrupy==8.0.1",
   "ty==1.5.0",
   "yamllint==1.38.0",
   "zizmor==1.33.1",
