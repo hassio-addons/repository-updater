@@ -5,10 +5,12 @@
 from __future__ import annotations
 
 import runpy
+from importlib.metadata import version
 from typing import TYPE_CHECKING, Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
+from packaging.version import Version
 from typer.testing import CliRunner
 
 from repositoryupdater import APP_VERSION, cli
@@ -95,7 +97,27 @@ def test_help(runner: CliRunner, snapshot: SnapshotAssertion) -> None:
     result = runner.invoke(cli.cli, ["--help"], prog_name="repository-updater")
 
     assert result.exit_code == 0
-    assert result.output == snapshot
+
+    # Typer 0.29 adds boolean type labels; keep both exact snapshots in use.
+    legacy = modern = result.output
+    old_typer = Version(version("typer")) < Version("0.29")
+    for option in (
+        "--force",
+        "--dry-run",
+        "--cache          --no-cache",
+        "--version",
+        "--help",
+    ):
+        prefix = f"│    {option:<31}"
+        old = f"{prefix}{' ' * 12}"
+        new = f"{prefix}<bool>{' ' * 6}"
+        if old_typer:
+            modern = modern.replace(old, new)
+        else:
+            legacy = legacy.replace(new, old)
+
+    assert modern == snapshot
+    assert legacy == snapshot(name="legacy")
 
 
 def test_run(runner: CliRunner, github: MagicMock, updater: MagicMock) -> None:
