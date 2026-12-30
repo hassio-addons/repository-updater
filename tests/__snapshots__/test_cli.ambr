@@ -16,19 +16,19 @@
   │    --app,--addon                  APP         Update a single app. --addon is the deprecated     │
   │                                               name.                                              │
   │                                               [env var: INPUT_APP, INPUT_ADDON]                  │
-  │    --force                                    Update apps even when they look up to date.        │
+  │    --force                        <bool>      Update apps even when they look up to date.        │
   │                                               [env var: INPUT_FORCE]                             │
-  │    --dry-run                                  Show what would be committed, without committing.  │
+  │    --dry-run                      <bool>      Show what would be committed, without committing.  │
   │                                               [env var: INPUT_DRY_RUN]                           │
-  │    --cache          --no-cache                Remember what the apps repository holds, to skip   │
+  │    --cache          --no-cache    <bool>      Remember what the apps repository holds, to skip   │
   │                                               reloading it.                                      │
   │                                               [env var: INPUT_CACHE]                             │
   │                                               [default: cache]                                   │
   │    --cache-dir                    PATH        Where the cache lives. Defaults to                 │
   │                                               ~/.cache/repository-updater.                       │
   │                                               [env var: INPUT_CACHE_DIR]                         │
-  │    --version                                  Show the version and exit.                         │
-  │    --help                                     Show this message and exit.                        │
+  │    --version                      <bool>      Show the version and exit.                         │
+  │    --help                         <bool>      Show this message and exit.                        │
   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
   
   
