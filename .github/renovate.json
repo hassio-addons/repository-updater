@@ -9,6 +9,25 @@
     "automerge": true
   },
   "commitMessagePrefix": "⬆️",
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
+  "customManagers": [
+    {
+      "description": "The lockfile tool, which Renovate uses itself as well",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/linting\\.yaml$/",
+        "/^\\.github/renovate\\.json$/"
+      ],
+      "matchStrings": [
+        "GH_ACTIONS_LOCK_VERSION: (?<currentValue>\\S+)",
+        "\"ghActionsLock\": \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["pep621"],
