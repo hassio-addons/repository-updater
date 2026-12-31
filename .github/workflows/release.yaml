@@ -37,7 +37,7 @@ jobs:
       version: ${{ steps.draft.outputs.version }}
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: 🔍 Find the release draft
@@ -112,11 +112,11 @@ jobs:
       id-token: write # Sign build provenance
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: 🏗 Set up uv and Python ${{ env.DEFAULT_PYTHON }}
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           # No cache in the publish path: a poisoned cache must never reach
           # the artifacts we publish.
@@ -131,7 +131,7 @@ jobs:
       - name: 🧭 Locate the built wheel
         run: echo "WHEEL_PATH=$(ls dist/repository_updater-*-py3-none-any.whl)" >> "${GITHUB_ENV}"
       - name: 📝 Generate a CycloneDX SBOM
-        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        uses: anchore/sbom-action@v0.24.4
         with:
           file: ${{ env.WHEEL_PATH }}
           format: cyclonedx-json
@@ -139,16 +139,16 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: 📝 Attest build provenance
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        uses: actions/attest-build-provenance@v4.2.2
         with:
           subject-path: "dist/*"
       - name: 📝 Attest the SBOM against the wheel
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ env.WHEEL_PATH }}
           sbom-path: repository-updater.cdx.json
       - name: ⬆️ Upload distributions
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: dist
           path: dist/
@@ -193,12 +193,12 @@ jobs:
       id-token: write # Trusted publishing to PyPI
     steps:
       - name: ⬇️ Download distributions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: dist
           path: dist/
       - name: 🚀 Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
           verbose: true
           print-hash: true
@@ -217,20 +217,20 @@ jobs:
       id-token: write # Sign build provenance and the image itself
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: ⬇️ Download distributions
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: dist
           path: dist/
       - name: 🏗 Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        uses: docker/setup-qemu-action@v4.4.0
       - name: 🏗 Set up Docker Buildx
-        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        uses: docker/setup-buildx-action@v4.4.1
       - name: 🏗 Log in to the GitHub Container Registry
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
@@ -239,14 +239,14 @@ jobs:
       # every release. Whoever runs the image pins a version.
       - name: 🏷 Determine image tags
         id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        uses: docker/metadata-action@v6.2.0
         with:
           images: ${{ env.IMAGE }}
           flavor: latest=false
           tags: type=semver,pattern={{version}},value=${{ needs.prepare.outputs.version }}
       - name: 🚀 Build and push image
         id: push
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        uses: docker/build-push-action@v7.4.0
         with:
           # A path context, not the Git one: the wheel lives in dist/.
           context: .
@@ -258,13 +258,13 @@ jobs:
           build-args: |
             BUILD_VERSION=${{ needs.prepare.outputs.version }}
       - name: 📝 Attest image build provenance
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        uses: actions/attest-build-provenance@v4.2.2
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
       - name: 🏗 Install cosign
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        uses: sigstore/cosign-installer@v4.1.4
       # Keyless: the signature is bound to this workflow run through its
       # OIDC identity, verifiable with `cosign verify`.
       - name: 🔏 Sign image
